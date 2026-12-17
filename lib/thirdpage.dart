@@ -1,0 +1,75 @@
+import 'package:flutter/material.dart';
+
+import 'main.dart';
+import 'secondpage.dart';
+
+class Thirdpage extends StatefulWidget {
+  final int num;
+  final String text;
+  final bool boolean;
+
+  const Thirdpage({
+    super.key,
+    required this.num,
+    required this.text,
+    required this.boolean,
+  });
+
+  @override
+  State<Thirdpage> createState() => _ThirdpageState();
+}
+
+class _ThirdpageState extends State<Thirdpage> {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text("Third"),
+        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+      ),
+      body: Center(
+        child: Column(
+          children: [
+            const Text("Third Page"),
+            const SizedBox(height: 24),
+            Text('''
+ThirdPage \n\n
+num: ${widget.num},
+text: ${widget.text},
+boolean: ${widget.boolean}
+'''),
+            const SizedBox(height: 24),
+            btntoMainPage(context),
+            btntoSecondPage(context),
+            btnBack(context),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget btntoMainPage(BuildContext context) => TextButton(
+    onPressed: () => Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => const MyHomePage(title: 'Page Connection'),
+      ),
+    ),
+    child: const Text("Go to Main Page"),
+  );
+
+  Widget btntoSecondPage(BuildContext context) => TextButton(
+    onPressed: () => Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => const SecondPage(studentid: 672115048),
+      ),
+    ),
+    child: const Text("Go to Second Page"),
+  );
+
+  Widget btnBack(BuildContext context) => TextButton(
+    onPressed: () => Navigator.pop(context),
+    child: const Text("Go Back"),
+  );
+}
