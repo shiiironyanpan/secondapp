@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class ForthPage extends StatelessWidget {
-  final num telephonenumber;
+  final String telephonenumber;
   const ForthPage({super.key, required this.telephonenumber});
 
   @override
